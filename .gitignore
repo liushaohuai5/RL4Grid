@@ -1,0 +1,16 @@
+*.npy
+*.npz
+*.lic
+*.h5
+*.csv
+*.zip
+*.json
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.egg-info/
+datasets/
+.pytest_cache/
