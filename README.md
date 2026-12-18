@@ -1,6 +1,6 @@
 # RL4Grid v2
 
-[Quickstart](docs/quickstart.md) · [First policy](docs/policy.md) · [Environment API](docs/contract.md) · [Build the documentation site](web/README.md)
+[Documentation website](https://liushaohuai5.github.io/RL4Grid/) · [Quickstart](docs/quickstart.md) · [First policy](docs/policy.md) · [Environment API](docs/contract.md) · [Build the documentation site](web/README.md)
 
 RL4Grid is a Gymnasium environment for five-minute, generator-level dispatch.
 It checks a proposed dispatch, commitment, start commands and reserve allocation
