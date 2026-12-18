@@ -1,4 +1,4 @@
-# Dispatch contract
+# Environment API
 
 Each instance operates on a single five-minute window. The initial frame
 carries the reference commitment and MW output. Initial minimum up and down
@@ -6,12 +6,33 @@ history is assumed satisfied. A start command issued for the next frame
 matures after the configured delay. A generator cannot go online merely
 because it has been off long enough.
 
-## Gymnasium interface
+## Create an environment
+
+```python
+import RL4Grid
+
+env = RL4Grid.make(include_tail=True, reward_mode="utilization")
+obs, info = env.reset(seed=7)
+action = env.reference_action()
+obs, reward, terminated, truncated, info = env.step(action)
+env.close()
+```
+
+| Keyword | Default | Effect |
+|---|---|---|
+| `task_id` | `None` | Select an integer window ID. Omit for the built-in example. |
+| `dataset` | `None` | Path to a [portable dataset](datasets.md). Can also use `RL4GRID_DATASET`. |
+| `expected_sha256` | `None` | Catalog hash supplied directly or via `RL4GRID_DATASET_SHA256`. |
+| `include_tail` | `True` | Continue until the window's obligation tail ends. |
+| `reward_mode` | `"utilization"` | Alternative mode is `"feasibility"`. |
+| `render_mode` | `None` | The Python environment has no renderer. |
 
 `RL4Grid.make` returns an unwrapped `DispatchEnv`. With `gymnasium.make`,
 access custom methods on `env.unwrapped`. Call `reset(seed=...)` before
 `step` and after either termination or truncation. The seed initializes the
 Gymnasium RNG. It does not resample the selected window.
+
+## Actions
 
 | Action | Shape | Meaning |
 |---|---|---|
@@ -28,6 +49,8 @@ checks use a proportional change to positive bus demand. Negative demand
 stays fixed. The two upward allocations are nested. The five-minute and
 twenty-minute upward responses interpolate over four steps. The downward
 response is delivered in one step. Each origin is a separate scenario.
+
+## Observations
 
 | Observation | Meaning |
 |---|---|
@@ -47,48 +70,21 @@ MATPOWER conventions. Use `env.core.model.case["renewable_ids"]` with
 a future dispatch plan. `reference_action()` follows the stored trajectory
 at the current time. After deviations it can become infeasible.
 
+## Save and restore
+
 Snapshots are trusted in-memory state copies. They carry startup timers,
 reserve history, terminal status, dataset identity, task ID and horizon.
 Resume the same trajectory in another instance with
 `other.restore(env.get_snapshot())`. Foreign bindings are rejected.
 Representative days are independent and cannot be concatenated by index.
 
+## Episode boundaries
+
 A valid final step returns `truncated=True`. Check
 `info["terminal_obligations_closed"]` separately before claiming a
 closed trajectory. Passing `include_tail=False` stops at the main horizon
 even if obligations are outstanding. An invalid action returns
 `terminated=True`, the last observation and a reason. Reward definitions
-are in the [README](../README.md).
+are in the [reward guide](rewards.md).
 
-## Portable dataset
-
-A dataset directory has one `catalog.json`, a `cases` directory and a
-`windows` directory. Paths are derived locally from integer task IDs and
-SHA-256 digests. Do not load untrusted archives. Pin the catalog hash from
-a separate trusted channel. The loader requires numeric or Unicode NumPy
-arrays, disables pickle and checks file bytes before decoding.
-
-The JSON root has `schema` equal to `rl4grid.dispatch.v2` and an `episodes`
-array. Each entry includes `task_id`, `case`, `case_sha256`, `window_sha256`,
-`start_index`, `main_transitions` and `tail`. IDs are unique nonnegative
-integers. The reference has at least four real steps after the main
-horizon. Additional provenance fields are preserved in the binding.
-A catalog hash identifies this export. Source-library and seal identifiers
-are provenance, separate from verification of the portable bytes.
-
-* `cases/<case_sha256>.npz` contains baseMVA, bus, branch, gen, step_minutes,
-  initial_commitment, uc_available, must_run, genfuel, renewable_ids,
-  ramp_up_limit_mw, ramp_down_limit_mw, startup_ramp_mw, shutdown_ramp_mw,
-  max_steps_to_close_gen, max_steps_to_recover_gen and startup_steps_per_gen.
-  Limits and ages follow source generator rows. reserve_policy is a Unicode
-  scalar containing JSON with a products list. See the two-bus example for
-  product fields.
-* `windows/<task_id>.npz` contains load_p, load_q, renewable, pg,
-  commitment, commands and reserve_delta. The first dimension is
-  1 + main_transitions + tail. Remaining dimensions match the interface
-  above. Row zero is the initial condition and has zero start commands.
-
-The loader recomputes base and stressed power flows. It checks the entire
-reference before providing an episode, including when the caller requests
-only the main horizon. Reference feasibility is distinct from a guarantee
-of economic optimality or low renewable curtailment.
+The [portable dataset contract](datasets.md) describes the files used to construct an environment.

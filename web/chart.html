@@ -1,0 +1,18 @@
+<section class="chart" aria-labelledby="chart-title">
+<div class="chart-heading">
+<div><div class="eyebrow">Two-bus example</div><h2 id="chart-title">A day of dispatch</h2></div>
+<output for="frame" id="time">08:00</output>
+</div>
+<div class="legend">
+<span><i></i>Demand <b id="demand"></b></span>
+<span><i></i>Conventional <b id="thermal"></b></span>
+<span><i></i>Wind <b id="wind"></b></span>
+</div>
+<div class="plot"><svg id="plot" role="img" aria-label="Daily demand and stacked generation in megawatts, from midnight to midnight"></svg></div>
+<div class="slider">
+<label for="frame">Time of day</label>
+<input aria-describedby="duration" type="range" id="frame" min="0" max="288" step="1" value="96">
+<span id="duration">5 min / step</span>
+</div>
+<noscript>Enable JavaScript to inspect the two-bus example at different times of day.</noscript>
+</section>

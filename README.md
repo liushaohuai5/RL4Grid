@@ -1,5 +1,7 @@
 # RL4Grid v2
 
+[Quickstart](docs/quickstart.md) · [First policy](docs/policy.md) · [Environment API](docs/contract.md) · [Build the documentation site](web/README.md)
+
 RL4Grid is a Gymnasium environment for five-minute, generator-level dispatch.
 It checks a proposed dispatch, commitment, start commands and reserve allocation
 on the original bus and branch network. It also checks previously promised
@@ -91,6 +93,6 @@ continuation.
 
 The v2 API replaces the legacy simulator. Legacy usage and files remain in
 the original Git history. No research dataset is bundled in this release.
-See the [dataset and API contract](docs/contract.md) and
+See the [portable dataset contract](docs/datasets.md) and
 [data provenance](docs/data.md). Run `python -m unittest discover -s tests`
 for the local checks.
