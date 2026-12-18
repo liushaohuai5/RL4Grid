@@ -1,0 +1,156 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portable datasets · RL4Grid documentation for power system dispatch with Gymnasium.">
+<title>Portable datasets · RL4Grid Docs</title>
+<link rel="icon" href="logo.svg">
+<script>try{if(localStorage.getItem("rl4grid-theme")==="dark") document.documentElement.dataset.theme="dark"}catch{}</script>
+<link rel="stylesheet" href="site.css">
+<script src="search.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="i-home"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></g>
+<g id="i-terminal"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 9L9 12 6 15M12 15H17"/></g>
+<g id="i-branch"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8V16M18 9Q18 15 7 15"/></g>
+<g id="i-code"><path d="M7 7L2 12 7 17M17 7L22 12 17 17M14 4L10 20"/></g>
+<g id="i-gauge"><path d="M3 18a10 10 0 1 1 18 0ZM12 14L17 9"/><circle cx="12" cy="14" r="1.6"/></g>
+<g id="i-bolt"><path d="M14 2L4 14H11L10 22 20 10H13Z"/></g>
+<g id="i-shield"><path d="M12 2Q16 5 21 5V12Q20 18 12 22Q4 18 3 12V5Q8 5 12 2ZM8 12L11 15 16 9"/></g>
+<g id="i-db"><ellipse cx="12" cy="5.5" rx="9" ry="3.5"/><path d="M3 5.5V18C3 23 21 23 21 18V5.5M3 12C3 17 21 17 21 12"/></g>
+<g id="i-check"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12L11 16 17 8"/></g>
+<g id="i-book"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></g>
+<g id="i-moon"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></g>
+<g id="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5"/></g>
+<g id="i-search"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></g>
+<g id="i-right"><path d="M4 12H20M14 6L20 12 14 18"/></g>
+<g id="i-out"><path d="M6 18L18 6M7 6H18V17"/></g>
+<g id="i-menu"><path d="M3 6H21M3 12H21M3 18H21"/></g>
+<g id="i-close"><path d="M5 5L19 19M5 19L19 5"/></g>
+</defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-menu"/></svg></button>
+<a href="index.html" class="brand"><img src="logo.svg" alt="" width="34" height="34">RL4Grid<span>Docs</span></a>
+<button id="search"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg><span>Search documentation</span><kbd>/</kbd></button>
+<a class="github" href="https://github.com/liushaohuai5/RL4Grid/tree/rl4grid-v2">GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-out"/></svg></a>
+<button id="theme" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sun"/></svg></button>
+</div></header>
+<div id="shade" hidden></div>
+<div class="layout">
+<nav id="nav" aria-label="Documentation">
+
+<h2>Getting started</h2>
+
+<a href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-home"/></svg>Overview</a>
+
+<a href="quickstart.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-terminal"/></svg>Quickstart</a>
+
+<a href="policy.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-branch"/></svg>Your first policy</a>
+
+
+<h2>Simulator</h2>
+
+<a href="contract.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-code"/></svg>Environment API</a>
+
+<a href="rewards.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-gauge"/></svg>Rewards &amp; metrics</a>
+
+<a href="physics.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bolt"/></svg>Power flow &amp; commitment</a>
+
+<a href="reserves.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shield"/></svg>Reserve delivery</a>
+
+
+<h2>Research</h2>
+
+<a href="datasets.html" aria-current="page"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-db"/></svg>Portable datasets</a>
+
+<a href="validation.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg>Benchmark checks</a>
+
+<a href="data.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-book"/></svg>Data sources &amp; licenses</a>
+
+
+<div class="version"><span>RL4Grid v2.0.0</span><a href="https://github.com/liushaohuai5/RL4Grid/tree/rl4grid-v2" class="mobile-git">GitHub <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</nav>
+<main id="main" class="article">
+<article>
+
+<div class="eyebrow">Research</div>
+<h1>Portable datasets</h1>
+
+<p class="lead">The public package includes the two-bus example. The research benchmark remains private. If you have a compatible dataset, point the loader at its root and select an episode.</p>
+<h2 id="open-a-window">Open a window</h2>
+<p>Set <code>RL4GRID_DATASET</code> to your dataset directory. Set <code>RL4GRID_DATASET_SHA256</code> to the catalog digest from a trusted source. The following example requires both values.</p>
+<pre data-language="python"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">RL4Grid</span>
+
+<span class="n">root</span><span class="p">,</span> <span class="n">digest</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">RL4Grid</span><span class="o">.</span><span class="n">catalog</span><span class="p">(</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"RL4GRID_DATASET"</span><span class="p">],</span>
+    <span class="n">expected_sha256</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"RL4GRID_DATASET_SHA256"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">task_id</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">tasks</span><span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">RL4Grid</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">root</span><span class="p">,</span> <span class="n">task_id</span><span class="o">=</span><span class="n">task_id</span><span class="p">,</span> <span class="n">expected_sha256</span><span class="o">=</span><span class="n">digest</span><span class="p">)</span>
+<span class="n">obs</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"binding"</span><span class="p">][</span><span class="s2">"case"</span><span class="p">],</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"index"</span><span class="p">])</span>
+<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre>
+<h2 id="directory-layout">Directory layout</h2>
+<pre data-language="text"><code class="language-text">dataset/
+├── catalog.json
+├── cases/
+│   └── &lt;case_sha256&gt;.npz
+└── windows/
+    └── &lt;task_id&gt;.npz
+</code></pre>
+<p>A dataset directory has one <code>catalog.json</code>, a <code>cases</code> directory and a
+<code>windows</code> directory. Paths are derived locally from integer task IDs and
+SHA-256 digests. Do not load untrusted archives. Pin the catalog hash from
+a separate trusted channel. The loader requires numeric or Unicode NumPy
+arrays, disables pickle and checks file bytes before decoding.</p>
+<h2 id="catalog-and-arrays">Catalog and arrays</h2>
+<p>The JSON root has <code>schema</code> equal to <code>rl4grid.dispatch.v2</code> and an <code>episodes</code>
+array. Each entry includes <code>task_id</code>, <code>case</code>, <code>case_sha256</code>, <code>window_sha256</code>,
+<code>start_index</code>, <code>main_transitions</code> and <code>tail</code>. IDs are unique nonnegative
+integers. The reference has at least four real steps after the main
+horizon. Additional provenance fields are preserved in the binding.
+A catalog hash identifies this export. Source-library and seal identifiers
+are provenance, separate from verification of the portable bytes.</p>
+<ul>
+<li><code>cases/&lt;case_sha256&gt;.npz</code> contains baseMVA, bus, branch, gen, step_minutes,
+  initial_commitment, uc_available, must_run, genfuel, renewable_ids,
+  ramp_up_limit_mw, ramp_down_limit_mw, startup_ramp_mw, shutdown_ramp_mw,
+  max_steps_to_close_gen, max_steps_to_recover_gen and startup_steps_per_gen.
+  Limits and ages follow source generator rows. reserve_policy is a Unicode
+  scalar containing JSON with a products list. See the two-bus example for
+  product fields.</li>
+<li><code>windows/&lt;task_id&gt;.npz</code> contains load_p, load_q, renewable, pg,
+  commitment, commands and reserve_delta. The first dimension is
+  1 + main_transitions + tail. Remaining dimensions match the interface
+  above. Row zero is the initial condition and has zero start commands.</li>
+</ul>
+<h2 id="validation-on-load">Validation on load</h2>
+<p>The loader recomputes base and stressed power flows. It checks the entire
+reference before providing an episode, including when the caller requests
+only the main horizon. Reference feasibility is distinct from a guarantee
+of economic optimality or low renewable curtailment.</p>
+
+<div class="pager">
+<a href="reserves.html"><small>Previous</small>Reserve delivery</a>
+<a class="next" href="validation.html"><small>Next</small>Benchmark checks <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-right"/></svg></a>
+</div>
+<footer><a href="https://github.com/liushaohuai5/RL4Grid/blob/rl4grid-v2/docs/datasets.md">View source <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/liushaohuai5/RL4Grid/issues">Report an issue <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
+</article>
+<aside aria-label="Page sections"><h2>On this page</h2><a href="#open-a-window">Open a window</a><a href="#directory-layout">Directory layout</a><a href="#catalog-and-arrays">Catalog and arrays</a><a href="#validation-on-load">Validation on load</a></aside>
+</main>
+</div>
+<dialog aria-label="Search documentation">
+<div class="query"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search documentation" autocomplete="off"><button id="close" aria-label="Close search"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="results" aria-live="polite"></div>
+</dialog>
+</body>
+</html>
